@@ -25,5 +25,5 @@ export const MODULES = [
 export const CARD_LANGUAGES = [...LANGUAGES, { value: "none", label: "None", flag: "" }];
 
 export const CUSTOM_SETS = [
-  { code: "xtit", name: "Toni Infante Tokens", icon: "toniinfante.png" },
+  { code: "toni", aliases: ["xtit"], name: "Toni Infante Tokens", icon: "toniinfante.png" },
 ];

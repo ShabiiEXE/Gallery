@@ -189,6 +189,7 @@ function updateFiltersFromForm(event) {
     foil: foilFilter.checked,
     set: setFilter.value,
     artist: artistFilter.value,
+    ungrouped: !bundleToggle.checked,
     sort: sortSelect.value,
     direction: sortDirectionButton.dataset.direction || "asc",
   };
@@ -574,7 +575,7 @@ function syncDisplayRange() {
   const clamped = Math.max(Number(cardScaleRange.min), Math.min(Number(cardScaleRange.max), value));
   app.device[key] = clamped;
   app.device.galleryColumns = clamped;
-  app.device.bundleSameName = app.device[bundleKey] ?? app.device.bundleSameName;
+  app.device.bundleSameName = !app.filters.ungrouped && (app.device[bundleKey] ?? app.device.bundleSameName);
   app.device.showSortSeparators = app.device[separatorKey] ?? app.device.showSortSeparators;
   if (app.device.showSortSeparators) {
     app.device.bundleSameName = false;

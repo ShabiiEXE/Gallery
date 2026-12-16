@@ -1,5 +1,5 @@
 import { CARD_KINDS } from "./constants.js";
-import { setIconUrl } from "./set-icons.js";
+import { findCustomSet, setIconUrl } from "./set-icons.js";
 
 const LOCAL_CARD_ASSET_VERSION = "20260912-vivi-sign";
 
@@ -17,10 +17,12 @@ export function renderFilters(cards, filters) {
 
 export function filteredCards(cards, filters) {
   const direction = filters.direction === "desc" ? -1 : 1;
+  const customSet = findCustomSet(filters.set);
   const sorted = cards.filter((card) => {
     return (!filters.type || normalizedKind(card.kind) === normalizedKind(filters.type))
       && (!filters.foil || card.foil)
-      && (!filters.set || card.setName === filters.set || card.setCode === filters.set)
+      && (!filters.set || card.setName === filters.set || card.setCode === filters.set
+        || (customSet && customSet === (findCustomSet(card.setCode) || findCustomSet(card.setName))))
       && (!filters.artist || card.artist === filters.artist || card.cardArtist === filters.artist);
   }).sort((a, b) => compareCards(a, b, filters.sort || "artist", direction));
   return keepPartnersTogether(sorted);

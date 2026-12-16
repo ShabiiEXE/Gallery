@@ -5,13 +5,14 @@ export function readUrlFilters(href) {
     artist: params.get("artist") || "",
     set: params.get("set") || "",
     foil: ["true", "1", "yes", "foil"].includes((params.get("foil") || "").toLowerCase()),
+    ungrouped: ["true", "1", "yes"].includes((params.get("ungrouped") || "").toLowerCase()),
   };
 }
 
 export function writeUrlFilters(href, filters) {
   const url = new URL(href);
-  for (const key of ["type", "artist", "set", "foil"]) {
-    const value = key === "foil" ? (filters.foil ? "true" : "") : filters[key];
+  for (const key of ["type", "artist", "set", "foil", "ungrouped"]) {
+    const value = ["foil", "ungrouped"].includes(key) ? (filters[key] ? "true" : "") : filters[key];
     if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
   }

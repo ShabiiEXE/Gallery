@@ -1,8 +1,8 @@
-import { CARD_KINDS, CARD_LANGUAGES as LANGUAGES, CUSTOM_SETS } from "./constants.js";
+import { CARD_KINDS, CARD_LANGUAGES as LANGUAGES } from "./constants.js";
 import { syncCustomSelect, syncFlagSelect } from "./custom-select.js";
 import { PHOTO_ASSETS } from "./photo-assets.js";
 import { searchScryfall } from "./scryfall.js";
-import { setIconUrl } from "./set-icons.js";
+import { findCustomSet, setIconUrl } from "./set-icons.js";
 
 const CLEAR_IMAGE_VALUE = "__clear_image__";
 const RESERVED_PHOTO_ASSETS = new Map([
@@ -147,7 +147,7 @@ export function openCardForm(card = null) {
   deckTokenInput.checked = Boolean(data.deckToken);
   deckCommanderInput.checked = !deckTokenInput.checked && Boolean(data.deckCommander);
   setNameInput.value = data.setName || "";
-  setCodeInput.value = data.setCode || "";
+  setCodeInput.value = findCustomSet(data.setCode)?.code || data.setCode || "";
   collectorNumberInput.value = data.collectorNumber || "";
   setYearInput.value = data.setYear || "";
   cardArtistInput.value = data.cardArtist || "";
@@ -426,8 +426,7 @@ function updateSetIcon() {
 }
 
 function applyCustomSet(value) {
-  const normalized = value.trim().toLowerCase();
-  const set = CUSTOM_SETS.find((item) => item.code === normalized || item.name.toLowerCase() === normalized);
+  const set = findCustomSet(value);
   if (!set) return;
   setNameInput.value = set.name;
   setCodeInput.value = set.code;
