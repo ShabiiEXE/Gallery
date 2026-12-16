@@ -3464,8 +3464,10 @@ label:has(> .platform-logo-select.is-open),
 
 img[src*="/pimp-my-deck.png"],
 img[src*="/mot.png"],
+img[src*="/toniinfante.png"],
 img[src$="pimp-my-deck.png"],
-img[src$="mot.png"] {
+img[src$="mot.png"],
+img[src$="toniinfante.png"] {
   filter: brightness(0) invert(1) !important;
   opacity: 1;
 }
