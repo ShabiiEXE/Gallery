@@ -1,4 +1,4 @@
-const CACHE_VERSION = "gallery-v93-2026-12-16-filters";
+const CACHE_VERSION = "gallery-v94-2026-12-16";
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
