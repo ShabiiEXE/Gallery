@@ -1,8 +1,29 @@
 import { setIconUrl as setAssetIconUrl } from "./set-icons.js";
 
+const labeledSelects = new WeakSet();
+
+function prepareCustomSelect(select) {
+  select.classList.add("native-flag-select");
+  select.tabIndex = -1;
+  select.setAttribute("aria-hidden", "true");
+  if (labeledSelects.has(select)) return;
+  labeledSelects.add(select);
+  for (const label of select.labels || []) {
+    label.addEventListener("click", (event) => {
+      if (event.target.closest(".platform-logo-select, input, select, textarea, button, a")) return;
+      const button = select.nextElementSibling?.querySelector(".platform-logo-button");
+      if (!button || select.disabled) return;
+      event.preventDefault();
+      event.stopPropagation();
+      button.focus();
+      button.click();
+    });
+  }
+}
+
 export function syncFlagSelect(select, languages) {
   if (!select) return;
-  select.classList.add("native-flag-select");
+  prepareCustomSelect(select);
   let control = select.nextElementSibling;
   if (!control?.classList?.contains("platform-logo-select")) {
     control = document.createElement("div");
@@ -60,7 +81,7 @@ export function syncFlagSelect(select, languages) {
 
 export function syncSetSelect(select) {
   if (!select) return;
-  select.classList.add("native-flag-select");
+  prepareCustomSelect(select);
   let control = select.nextElementSibling;
   if (!control?.classList?.contains("platform-logo-select")) {
     control = document.createElement("div");
@@ -120,7 +141,7 @@ export function syncSetSelect(select) {
 
 export function syncCustomSelect(select) {
   if (!select) return;
-  select.classList.add("native-flag-select");
+  prepareCustomSelect(select);
   let control = select.nextElementSibling;
   if (!control?.classList?.contains("platform-logo-select")) {
     control = document.createElement("div");
