@@ -1,4 +1,4 @@
-const CACHE_VERSION = "gallery-v93-2026-10-19";
+const CACHE_VERSION = "gallery-v93-2026-12-16-filters";
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -14,6 +14,7 @@ const CORE_URLS = [
   "/js/custom-select.js",
   "/js/detail.js",
   "/js/form.js",
+  "/js/filter-url.js",
   "/js/gallery.js",
   "/js/i18n.js",
   "/js/icons.js",
@@ -34,6 +35,7 @@ const CORE_URLS = [
   "/assets/flags/jp.svg",
   "/assets/flags/us.svg",
   "/assets/mot.png",
+  "/assets/toniinfante.png",
   "/assets/moxfield.png",
   "/assets/pimp-my-deck.png",
   "/assets/scryfall-favicon.ico",

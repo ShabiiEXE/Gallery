@@ -19,6 +19,7 @@ import {
 } from "./state.js";
 import { bundleCards, filteredCards, renderCardTile, renderFilters, renderGallery } from "./gallery.js";
 import { PHOTO_ASSETS } from "./photo-assets.js";
+import { readUrlFilters, writeUrlFilters } from "./filter-url.js";
 
 const $ = (id) => document.getElementById(id);
 const loginButton = $("loginButton");
@@ -66,7 +67,7 @@ const app = {
   cards: [],
   settings: loadSettings(),
   device: loadDevice(),
-  filters: { type: "", foil: false, set: "", artist: "", sort: "artist", direction: "asc" },
+  filters: { ...readUrlFilters(location.href), sort: "artist", direction: "asc" },
   remoteLoaded: false,
   authed: false,
   version: null,
@@ -153,7 +154,11 @@ function bindEvents() {
     syncLatestMask();
   });
   window.addEventListener("hashchange", handleHashChange);
-  window.addEventListener("popstate", handleHashChange);
+  window.addEventListener("popstate", () => {
+    Object.assign(app.filters, readUrlFilters(location.href));
+    render();
+    handleHashChange();
+  });
   [loginDialog, settingsDialog, editDialog, cardDialog].forEach((dialog) => {
     dialog?.addEventListener("close", () => {
       if (dialog === cardDialog) {
@@ -189,6 +194,7 @@ function updateFiltersFromForm(event) {
   };
   persistDeviceControls();
   saveDevice(app.device);
+  history.replaceState(null, "", writeUrlFilters(location.href, app.filters));
   renderGalleryOnly();
 }
 

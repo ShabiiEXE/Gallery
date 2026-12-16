@@ -1,4 +1,4 @@
-import { CARD_KINDS, LANGUAGES } from "./constants.js";
+import { CARD_KINDS, CARD_LANGUAGES as LANGUAGES, CUSTOM_SETS } from "./constants.js";
 import { syncCustomSelect, syncFlagSelect } from "./custom-select.js";
 import { PHOTO_ASSETS } from "./photo-assets.js";
 import { searchScryfall } from "./scryfall.js";
@@ -95,6 +95,8 @@ export function initForm({ onSave, onDelete, getCards: getCardsCallback }) {
   deckCommanderInput.addEventListener("change", syncDeckRoleChecks);
   deckTokenInput.addEventListener("change", syncDeckRoleChecks);
   setCodeInput.addEventListener("input", updateSetIcon);
+  setNameInput.addEventListener("input", () => applyCustomSet(setNameInput.value));
+  setCodeInput.addEventListener("change", () => applyCustomSet(setCodeInput.value));
   partnerInput.addEventListener("change", () => updatePartnerField());
   cardForm.addEventListener("keydown", preventAccidentalSubmit);
   document.querySelectorAll("[data-save-card]").forEach((button) => {
@@ -421,6 +423,15 @@ function updateSetIcon() {
   if (!code) return;
   setCodeIcon.src = setIconUrl(code);
   setCodeIcon.alt = code;
+}
+
+function applyCustomSet(value) {
+  const normalized = value.trim().toLowerCase();
+  const set = CUSTOM_SETS.find((item) => item.code === normalized || item.name.toLowerCase() === normalized);
+  if (!set) return;
+  setNameInput.value = set.name;
+  setCodeInput.value = set.code;
+  updateSetIcon();
 }
 
 function updateSocialFavicon() {

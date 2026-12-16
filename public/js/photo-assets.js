@@ -48,6 +48,8 @@ export const PHOTO_ASSETS = [
   "assets/cards/key2.png",
   "assets/cards/krrik.png",
   "assets/cards/light up.png",
+  "assets/cards/LINK BACK.jpg",
+  "assets/cards/LINK FRONT.jpg",
   "assets/cards/lluwen_01.png",
   "assets/cards/lluwen_02.png",
   "assets/cards/midgar.png",

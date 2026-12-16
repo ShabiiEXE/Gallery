@@ -4,6 +4,7 @@ export const CARD_KINDS = [
   "Signed + Altered",
   "Alter",
   "Custom Proxy",
+  "Illustration",
   "Signed",
 ];
 
@@ -19,4 +20,10 @@ export const LANGUAGES = [
 export const MODULES = [
   { id: "latest", label: "Last additions" },
   { id: "gallery", label: "Gallery" },
+];
+
+export const CARD_LANGUAGES = [...LANGUAGES, { value: "none", label: "None", flag: "" }];
+
+export const CUSTOM_SETS = [
+  { code: "xtit", name: "Toni Infante Tokens", icon: "toniinfante.png" },
 ];

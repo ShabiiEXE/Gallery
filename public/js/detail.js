@@ -49,7 +49,7 @@ export function renderCardDetail({ card, cards, canEdit = false }) {
         </div>
         <div class="detail-lines card-info-lines">
           ${line("Collection", collectionValue(card))}
-          ${line("Language", `<img class="flag" src="assets/flags/${language.flag}.svg" alt=""> ${language.label}`)}
+          ${card.language === "none" ? "" : line("Language", `<img class="flag" src="assets/flags/${language.flag}.svg" alt=""> ${language.label}`)}
           ${line("Original Card Artist", card.cardArtist ? escapeHtml(card.cardArtist) : "")}
           ${descriptionBlock(card.description)}
         </div>
@@ -457,7 +457,7 @@ function line(label, value) {
 
 function setIcon(code) {
   const normalized = String(code.setCode || code.setName || code || "").trim().toLowerCase();
-  if (isProxy(code) && normalized !== "xpip" && normalized !== "xmot") return "";
+  if (isProxy(code) && !setIconUrl(normalized).startsWith("assets/")) return "";
   if (!normalized) return "";
   const url = setIconUrl(normalized);
   return url ? `<span class="detail-set-icon"><img src="${escapeHtml(url)}" alt="${escapeHtml(normalized)}"></span>` : "";
@@ -499,7 +499,7 @@ function setIconImage(code) {
 
 function shouldShowSetIcon(card) {
   const code = String(card.setCode || card.setName || "").trim().toLowerCase();
-  return !isProxy(card) || code === "xpip" || code === "xmot";
+  return !isProxy(card) || setIconUrl(code).startsWith("assets/");
 }
 
 function cacheImage(src) {

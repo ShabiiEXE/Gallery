@@ -12,7 +12,7 @@ const galleryGrid = $("galleryGrid");
 export function renderFilters(cards, filters) {
   fillFilter(typeFilter, [["", "All types"], ...CARD_KINDS.map((kind) => [kind, kind])], filters.type);
   fillFilter(setFilter, [["", "All sets", "planeswalker"], ...uniqueSets(cards)], filters.set);
-  fillFilter(artistFilter, [["", "All artists"], ...unique(cards.map((card) => card.artist || card.cardArtist)).map((artist) => [artist, artist])], filters.artist);
+  fillFilter(artistFilter, [["", "All artists"], ...unique(cards.flatMap((card) => [card.artist, card.cardArtist])).map((artist) => [artist, artist])], filters.artist);
 }
 
 export function filteredCards(cards, filters) {
@@ -143,7 +143,7 @@ function isProxy(card) {
 
 function shouldShowSetIcon(card) {
   const code = String(card.setCode || card.setName || "").trim().toLowerCase();
-  return !isProxy(card) || code === "xpip" || code === "xmot";
+  return !isProxy(card) || setIconUrl(code).startsWith("assets/");
 }
 
 function shortKind(kind) {
@@ -191,7 +191,10 @@ function cacheImage(src) {
 }
 
 function fillFilter(select, entries, value) {
-  const previous = value || select.value || "";
+  const previous = value ?? select.value ?? "";
+  if (previous && !entries.some(([entryValue]) => entryValue === previous)) {
+    entries.push([previous, previous, select === setFilter ? previous : ""]);
+  }
   select.innerHTML = entries.map(([entryValue, label, icon]) => `<option value="${escapeHtml(entryValue)}" data-icon="${escapeHtml(icon || "")}">${escapeHtml(label)}</option>`).join("");
   select.value = entries.some(([entryValue]) => entryValue === previous) ? previous : "";
 }
@@ -231,7 +234,7 @@ function compareYear(a, b) {
 }
 
 function compareType(a, b) {
-  const order = ["Altered Artist Proof", "Artist Proof", "Signed + Altered", "Alter", "Custom Proxy", "Signed"];
+  const order = CARD_KINDS;
   const aIndex = order.indexOf(normalizedKind(a));
   const bIndex = order.indexOf(normalizedKind(b));
   return (aIndex === -1 ? order.length : aIndex) - (bIndex === -1 ? order.length : bIndex);

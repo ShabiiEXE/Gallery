@@ -166,11 +166,11 @@ export function closeFlagSelects(except = null) {
 
 function choiceMarkup(option, languages) {
   const language = languages.find((item) => item.value === option.value);
-  const flag = language?.flag || "us";
+  const flag = language ? language.flag : "us";
   const label = option.label || language?.label || option.value;
   return `
     <span class="platform-logo-choice">
-      <span class="platform-logo-choice-icon"><img src="assets/flags/${escapeHtml(flag)}.svg" alt=""></span>
+      <span class="platform-logo-choice-icon">${flag ? `<img src="assets/flags/${escapeHtml(flag)}.svg" alt="">` : ""}</span>
       <span class="platform-logo-choice-label">${escapeHtml(label)}</span>
     </span>
   `;

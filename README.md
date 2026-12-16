@@ -23,6 +23,8 @@ Made and designed by <img src="public/assets/shabii_logo.png" alt="Shabii" width
 - Local asset photo picker for card images.
 - Partner card linking so related cards stay together without bundling.
 - Gallery filters by type, artist, and set, plus sorting by artist, deck, name, year, or type.
+- Share filtered views with URL parameters: `?type=Illustration&artist=Toni%20Infante&set=xtit&foil=true`. Set accepts its name or code; omitted or empty parameters show all, and `foil=true` (or `foil=1`) shows foil cards only.
+- Illustration card type, optional card language (choose None to hide it in card details), and the Toni Infante Tokens custom set (`xtit`).
 - Responsive display sizing for desktop and mobile gallery grids.
 - Settings saved to Cloudflare KV so defaults survive browser cache clears.
 - Mobile-ready responsive layout for phone, tablet, and desktop use.
