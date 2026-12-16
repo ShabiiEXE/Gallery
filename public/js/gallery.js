@@ -195,7 +195,7 @@ function cacheImage(src) {
 function fillFilter(select, entries, value) {
   const previous = value ?? select.value ?? "";
   if (previous && !entries.some(([entryValue]) => entryValue === previous)) {
-    entries.push([previous, previous, select === setFilter ? previous : ""]);
+    entries.push([previous, select === setFilter ? findCustomSet(previous)?.name || previous : previous, select === setFilter ? previous : ""]);
   }
   select.innerHTML = entries.map(([entryValue, label, icon]) => `<option value="${escapeHtml(entryValue)}" data-icon="${escapeHtml(icon || "")}">${escapeHtml(label)}</option>`).join("");
   select.value = entries.some(([entryValue]) => entryValue === previous) ? previous : "";

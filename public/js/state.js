@@ -1,4 +1,5 @@
 import { MODULES } from "./constants.js";
+import { findCustomSet } from "./set-icons.js";
 
 const SETTINGS_KEY = "magic-gallery.settings";
 const DEVICE_KEY = "magic-gallery.device";
@@ -69,7 +70,7 @@ export async function loadRemoteCards() {
   const response = await fetch("/api/cards", { headers: { Accept: "application/json" } });
   if (!response.ok) throw new Error("Remote cards unavailable");
   const data = await response.json();
-  const cards = Array.isArray(data.cards) ? data.cards : [];
+  const cards = normalizeCustomSets(data.cards);
   saveCachedCards(cards);
   return cards;
 }
@@ -88,7 +89,15 @@ export async function saveRemoteCards(cards) {
 }
 
 export function loadCachedCards() {
-  return readJson(CARDS_KEY, []);
+  return normalizeCustomSets(readJson(CARDS_KEY, []));
+}
+
+function normalizeCustomSets(cards) {
+  if (!Array.isArray(cards)) return [];
+  return cards.map((card) => {
+    const set = findCustomSet(card.setCode) || findCustomSet(card.setName);
+    return set ? { ...card, setCode: set.code, setName: set.name } : card;
+  });
 }
 
 export function saveCachedCards(cards) {
